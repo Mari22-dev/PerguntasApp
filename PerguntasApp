@@ -1,0 +1,128 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const PerguntasApp());
+}
+
+class PerguntasApp extends StatelessWidget {
+  const PerguntasApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Home(),
+    );
+  }
+}
+
+class Home extends StatefulWidget {
+  const Home({super.key});
+
+  @override
+  State<Home> createState() => HomeState();
+}
+
+class HomeState extends State<Home> {
+  final perguntas = [
+    'Qual a sua cor favorita?',
+    'Qual o seu animal favorito?',
+    'Qual é o seu time?',
+  ];
+
+  var indicePergunta = 0;
+
+  void responder() {
+    if (indicePergunta < perguntas.length - 1) {
+      indicePergunta++;
+    } else {
+      indicePergunta = 0;
+    }
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Marília'),
+        centerTitle: true,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              perguntas[indicePergunta],
+              style: const TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Seus 3 botões personalizados
+            Botoes(resp: responder),
+            Botoes(resp: responder),
+            Botoes(resp: responder),
+
+            const SizedBox(height: 20),
+
+            // Botão resposta certa
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 32, 32, 32),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              onPressed: () {},
+              child: const Text(
+                'Resposta Certa',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+
+            // Botão resposta errada
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color.fromARGB(255, 32, 32, 32),
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              onPressed: () {},
+              child: const Text(
+                'Resposta Errada',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// -------------- Widget Botoes -----------------
+
+class Botoes extends StatelessWidget {
+  final void Function() resp;
+
+  const Botoes({super.key, required this.resp});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: resp,
+        child: const Text("Clique"),
+      ),
+    );
+  }
+}
