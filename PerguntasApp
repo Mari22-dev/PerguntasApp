@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import './dados.dart';
+import './lista_perguntas.dart';
+import './resposta.dart';
 
 void main() {
   runApp(const PerguntasApp());
@@ -9,10 +12,7 @@ class PerguntasApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Home(),
-    );
+    return const MaterialApp(debugShowCheckedModeBanner: false, home: Home());
   }
 }
 
@@ -24,20 +24,27 @@ class Home extends StatefulWidget {
 }
 
 class HomeState extends State<Home> {
-  final perguntas = [
-    {
-      'pergunta': 'Qual a sua cor favorita?',
-      'respostas': ['verde', 'amarelo', 'azul', 'vermelho', 'preto'],
-    },
-    {
-      'pergunta': 'Qual o seu animal favorito?',
-      'respostas': ['Gato', 'Cão', 'Papagaio', 'Porco', 'Dinossauro'],
-    },
-    {
-      'pergunta': 'Qual é o seu time?',
-      'respostas': ['São Paulo', 'Corinthians', 'Palmeiras', 'Santos', 'Flamengo'],
-    },
-  ];
+  final dados = perguntasRespostas;
+  List respostas = [];
+  var indicePergunta = 0;
+
+  void responder(String r) {
+    String p = dados[indicePergunta].pergunta;
+    respostas.add({'pergunta': p, 'resposta': r});
+    indicePergunta++;
+    setState(() {});
+  }
+
+  void reiniciar() {
+    setState(() {
+      indicePergunta = 0;
+      respostas = [];
+    });
+  }
+
+  bool get temPergunta {
+    return indicePergunta < dados.length;
+  }
 
   var indicePergunta = 0;
 
@@ -55,53 +62,14 @@ class HomeState extends State<Home> {
     return Scaffold(
       appBar: AppBar(title: const Text('Marília'), centerTitle: true),
       body: Padding(
-        padding: const EdgeInsets.all(15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              perguntas[indicePergunta]['pergunta'].toString(),
-              style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
-            ),
-
-            ...((perguntas[indicePergunta]['respostas'] as List<String>)
-                .map((textoBotao) =>
-                    Botoes(resp: responder, txt: textoBotao))
-                .toList()),
-
-            // Botão resposta certa
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 32, 32, 32),
-                foregroundColor: const Color.fromARGB(255, 150, 87, 87),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              onPressed: () {},
-              child: const Text(
-                'Resposta Certa',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-
-            // Botão resposta errada
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 32, 32, 32),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              onPressed: () {},
-              child: const Text(
-                'Resposta Errada',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
-          ],
-        ),
+        padding: const EdgeInsets.all(20),
+        child: temPergunta
+        ? ListaPerguntas(
+          indicePergunta: indicePergunta,
+          perguntas: dados,
+          responder: responder,
+        )
+        : null // Resultado(respostas, reiniciar),
       ),
     );
   }
@@ -110,7 +78,7 @@ class HomeState extends State<Home> {
 // -------------- Widget Botoes -----------------
 
 class Botoes extends StatelessWidget {
-  final void Function() resp;
+  final void Function(String) resp;
   final String txt;
 
   const Botoes({super.key, required this.resp, required this.txt});
@@ -122,7 +90,7 @@ class Botoes extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         child: ElevatedButton(
-          onPressed: resp,
+          onPressed:  () => resp(txt),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.blue,
             foregroundColor: Colors.white,
@@ -130,10 +98,7 @@ class Botoes extends StatelessWidget {
               borderRadius: BorderRadius.zero,
             ),
           ),
-          child: Text(
-            txt,
-            style: const TextStyle(fontSize: 20),
-          ),
+          child: Text(txt, style: const TextStyle(fontSize: 20)),
         ),
       ),
     );
