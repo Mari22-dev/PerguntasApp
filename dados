@@ -1,0 +1,16 @@
+import 'pergunta_respostas.dart';
+
+final List<PerguntaRespostas> perguntasRespostas = [
+  PerguntasRespostas(
+    pergunta: 'Qual a sua cor favorita?',
+    respostas: ['verde', 'amarelo', 'azul', 'vermelho', 'preto'],
+  ),
+  PerguntasRespostas(
+    pergunta: 'Qual o seu animal favorito?',
+    respostas: ['Gato', 'Cão', 'Papagaio', 'Porco', 'Dinossauro'],
+  ),
+  PerguntasRespostas(
+    pergunta: 'Qual é o seu time?',
+    respostas: ['São Paulo', 'Corinthians', 'Palmeiras', 'Santos', 'Flamengo'],
+  ),
+];
