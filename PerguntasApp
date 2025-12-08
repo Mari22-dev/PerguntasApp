@@ -25,9 +25,18 @@ class Home extends StatefulWidget {
 
 class HomeState extends State<Home> {
   final perguntas = [
-    'Qual a sua cor favorita?',
-    'Qual o seu animal favorito?',
-    'Qual é o seu time?',
+    {
+      'pergunta': 'Qual a sua cor favorita?',
+      'respostas': ['verde', 'amarelo', 'azul', 'vermelho', 'preto'],
+    },
+    {
+      'pergunta': 'Qual o seu animal favorito?',
+      'respostas': ['Gato', 'Cão', 'Papagaio', 'Porco', 'Dinossauro'],
+    },
+    {
+      'pergunta': 'Qual é o seu time?',
+      'respostas': ['São Paulo', 'Corinthians', 'Palmeiras', 'Santos', 'Flamengo'],
+    },
   ];
 
   var indicePergunta = 0;
@@ -44,37 +53,27 @@ class HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Marília'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Marília'), centerTitle: true),
       body: Padding(
         padding: const EdgeInsets.all(15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              perguntas[indicePergunta],
-              style: const TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-              ),
+              perguntas[indicePergunta]['pergunta'].toString(),
+              style: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
             ),
 
-            const SizedBox(height: 20),
-
-            // Seus 3 botões personalizados
-            Botoes(resp: responder),
-            Botoes(resp: responder),
-            Botoes(resp: responder),
-
-            const SizedBox(height: 20),
+            ...((perguntas[indicePergunta]['respostas'] as List<String>)
+                .map((textoBotao) =>
+                    Botoes(resp: responder, txt: textoBotao))
+                .toList()),
 
             // Botão resposta certa
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color.fromARGB(255, 32, 32, 32),
-                foregroundColor: Colors.white,
+                foregroundColor: const Color.fromARGB(255, 150, 87, 87),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -112,16 +111,30 @@ class HomeState extends State<Home> {
 
 class Botoes extends StatelessWidget {
   final void Function() resp;
+  final String txt;
 
-  const Botoes({super.key, required this.resp});
+  const Botoes({super.key, required this.resp, required this.txt});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: resp,
-        child: const Text("Clique"),
+    return Padding(
+      padding: const EdgeInsets.all(2),
+      child: SizedBox(
+        width: double.infinity,
+        child: ElevatedButton(
+          onPressed: resp,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.blue,
+            foregroundColor: Colors.white,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+            ),
+          ),
+          child: Text(
+            txt,
+            style: const TextStyle(fontSize: 20),
+          ),
+        ),
       ),
     );
   }
